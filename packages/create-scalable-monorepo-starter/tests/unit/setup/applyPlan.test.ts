@@ -154,13 +154,13 @@ function makeTemplate(): { root: string; manifest: Manifest } {
   return { root, manifest };
 }
 
-function apply(root: string, manifest: Manifest) {
+function apply(root: string, manifest: Manifest, displayName = "My App") {
   const input = {
     rootDir: root,
     manifest,
     selectedApps: ["web"],
     removeExamples: false,
-    displayName: "My App",
+    displayName,
     npmName: "my-app",
   };
   const plan = buildPlan(input);
@@ -179,6 +179,20 @@ afterEach(() => {
 });
 
 describe("applyPlan", () => {
+  it("계획 적용기가 따옴표가 든 표시 이름을 JSON 파일에 넣을 때 파싱되는 파일을 만든다", () => {
+    const { root, manifest } = makeTemplate();
+    write(root, "app.json", '{ "name": "Starter Name", "slug": "starter-name" }\n');
+    manifest.rename.npmNameFiles.push("app.json");
+    manifest.rename.displayNameFiles.push("app.json");
+
+    apply(root, manifest, 'My "Shop"');
+
+    expect(readJson(root, "app.json")).toEqual({
+      name: 'My "Shop"',
+      slug: "my-app",
+    });
+  });
+
   it("계획 적용기가 desktop을 선택하지 않았을 때 폴더와 루트 스크립트를 지운다", () => {
     const { root, manifest } = makeTemplate();
 

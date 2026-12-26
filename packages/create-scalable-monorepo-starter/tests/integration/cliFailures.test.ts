@@ -46,8 +46,8 @@ describe("CLI 입력 오류 (종료 코드 1, 첫 줄 없음)", () => {
 
   it("알 수 없는 앱 id일 때 선택할 수 있는 앱을 알리고 종료 코드 1로 끝난다", async () => {
     await expectInputError(
-      ["demo", "--apps", "mobile", "--yes"],
-      "알 수 없는 앱입니다: mobile. 선택할 수 있는 앱: api, web, desktop, storybook",
+      ["demo", "--apps", "tablet", "--yes"],
+      "알 수 없는 앱입니다: tablet\n선택할 수 있는 앱: api, web, desktop, storybook, mobile",
     );
   });
 

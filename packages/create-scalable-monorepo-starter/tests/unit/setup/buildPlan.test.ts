@@ -280,6 +280,40 @@ describe("buildPlan", () => {
     expect(plan(root, manifest).removals).toContain("apps/mobile");
   });
 
+  it("계획이 지울 패키지의 경로를 선택한 앱도 소유할 때 그 경로만 남긴다", () => {
+    const { root, manifest } = makeTemplate();
+    manifest.apps.push({
+      ...structuredClone(manifest.apps[0]),
+      id: "mobile",
+      dir: "apps/mobile",
+      rootScripts: ["dev:mobile"],
+      paths: ["DESIGN.md"],
+    });
+
+    const { removals } = plan(root, manifest, ["mobile"]);
+
+    expect(removals).toEqual(
+      expect.arrayContaining(["packages/ui", "PRODUCT.md"]),
+    );
+    expect(removals).not.toContain("DESIGN.md");
+  });
+
+  it("계획이 선택하지 않은 앱의 경로를 남는 패키지도 소유할 때 그 경로를 남긴다", () => {
+    const { root, manifest } = makeTemplate();
+    manifest.apps.push({
+      ...structuredClone(manifest.apps[0]),
+      id: "mobile",
+      dir: "apps/mobile",
+      rootScripts: ["dev:mobile"],
+      paths: ["DESIGN.md"],
+    });
+
+    const { removals } = plan(root, manifest, ["web"]);
+
+    expect(removals).toContain("apps/mobile");
+    expect(removals).not.toContain("DESIGN.md");
+  });
+
   it("계획이 마커의 짝이 맞지 않을 때 계산에 실패하고 파일을 바꿀 수 없다", () => {
     const { root, manifest } = makeTemplate();
     write(root, "marker.md", "<!-- >>> APP:web -->\ncontent\n");

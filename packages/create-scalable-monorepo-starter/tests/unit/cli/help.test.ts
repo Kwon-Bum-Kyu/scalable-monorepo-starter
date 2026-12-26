@@ -38,7 +38,7 @@ describe("buildHelpLines", () => {
 
   it("앱 목록이 매니페스트 순서다", () => {
     expect(buildHelpLines(manifestApps).at(-1)).toBe(
-      "선택할 수 있는 앱: api, web, desktop, storybook",
+      "선택할 수 있는 앱: api, web, desktop, storybook, mobile",
     );
   });
 

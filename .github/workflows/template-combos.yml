@@ -26,14 +26,14 @@ on:
   workflow_call:
     inputs:
       full:
-        description: 전체 17개 조합을 실행한다.
+        description: 전체 19개 조합을 실행한다.
         required: false
         type: boolean
         default: false
   workflow_dispatch:
     inputs:
       full:
-        description: 전체 17개 조합을 실행한다.
+        description: 전체 19개 조합을 실행한다.
         required: false
         type: boolean
         default: false
@@ -84,6 +84,8 @@ jobs:
             { name: "web+desktop+storybook", apps: "web,desktop,storybook", "remove-examples": "", "has-api": "false" },
             { name: "all-with-examples", apps: "api,web,desktop,storybook", "remove-examples": "", "has-api": "true" },
             { name: "all-without-examples", apps: "api,web,desktop,storybook", "remove-examples": "--remove-examples", "has-api": "true", smoke: true },
+            { name: "mobile", apps: "mobile", "remove-examples": "", "has-api": "false", smoke: true },
+            { name: "api+mobile", apps: "api,mobile", "remove-examples": "", "has-api": "true", smoke: true },
           ];
           const full = process.env.FULL_MATRIX === "true";
           const include = combinations

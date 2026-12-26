@@ -91,24 +91,26 @@ node src/cli/index.mjs --help
 
 ## 새 앱을 매니페스트로 더하기
 
-예시로 `mobile` 앱을 더한다. 필수 단계는 세 개이고, CLI와 setup의 코드는 고치지 않는다. 새 선택지는 다음 릴리스부터 화면에 나온다.
+예시로 `tablet` 앱을 더한다. 필수 단계는 세 개이고, CLI와 setup의 코드는 고치지 않는다. 새 선택지는 다음 릴리스부터 화면에 나온다.
 
 | 순서 | 파일                                       | 작업                                                                                                                                                                           | 필수 여부   |
 | ---- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
-| 1    | `apps/mobile/`                             | 앱 폴더를 만든다. `package.json`의 `name`은 `mobile`이고 `dev`, `build`, `lint`, `typecheck`, `test` 스크립트를 둔다. 사전 준비가 필요하면 `apps/mobile/turbo.json`에 선언한다 | 필수        |
-| 2    | `starter.manifest.json`                    | `apps`에 mobile 항목을 추가한다(`id`, `label`, `hint`, `dir`, `default`, `requires`, `packages`, `rootScripts`, `paths`, `dev`)                                                | 필수        |
-| 3    | 루트 `package.json`                        | `"dev:mobile": "turbo run dev --filter=mobile"`을 추가한다                                                                                                                     | 필수        |
+| 1    | `apps/tablet/`                             | 앱 폴더를 만든다. `package.json`의 `name`은 `tablet`이고 `dev`, `build`, `lint`, `typecheck`, `test` 스크립트를 둔다. 사전 준비가 필요하면 `apps/tablet/turbo.json`에 선언한다 | 필수        |
+| 2    | `starter.manifest.json`                    | `apps`에 tablet 항목을 추가한다(`id`, `label`, `hint`, `dir`, `default`, `requires`, `packages`, `rootScripts`, `paths`, `dev`)                                                | 필수        |
+| 3    | 루트 `package.json`                        | `"dev:tablet": "turbo run dev --filter=tablet"`을 추가한다                                                                                                                     | 필수        |
 | 4    | 루트 `CLAUDE.md`                           | 워크스페이스 표에 한 행을 마커와 함께 추가한다                                                                                                                                 | 권장        |
-| 5    | `.github/workflows/template-combos.yml`    | PR 조합 목록에 mobile 한 줄을 추가한다                                                                                                                                         | 권장        |
-| 6    | `.env.example`, `.github/workflows/ci.yml` | mobile 전용 환경 변수나 CI 단계가 있을 때만 `APP:mobile` 마커 블록으로 추가한다                                                                                                | 해당할 때만 |
+| 5    | `.github/workflows/template-combos.yml`    | PR 조합 목록에 tablet 한 줄을 추가한다                                                                                                                                         | 권장        |
+| 6    | `.env.example`, `.github/workflows/ci.yml` | tablet 전용 환경 변수나 CI 단계가 있을 때만 `APP:tablet` 마커 블록으로 추가한다                                                                                                | 해당할 때만 |
 
 - 2단계를 빠뜨리면 일관성 테스트가 실패하므로 등록 누락을 CI가 잡는다.
+- 터미널 단축키를 쓰는 앱(예: Expo)은 turbo가 입력을 전달하지 않으므로 루트 스크립트를 `npm run dev --workspace=<id>`로 둔다.
+- 같은 경로를 여러 앱이나 패키지의 `paths`에 적을 수 있고, 소유자가 하나라도 남으면 지우지 않는다.
 - 새 앱의 `default`는 `false`로 둔다. 기본으로 선택되는 앱이 늘면 기본 설치가 무거워지고 완료 안내도 길어진다.
 - 브라우저 주소가 없는 앱은 `dev.url`을 `null`로 두고 `dev.note`에 주소 자리에 보일 한 줄을 적는다. 사전 조건이 있으면 `dev.prerequisite`에 적는다.
 - 생성되는 README의 실행 안내는 매니페스트의 `dev` 값으로 만들어지므로 `src/setup/readme.template.md`는 고치지 않는다.
 - 앱 id가 9자를 넘으면 선택 화면의 이름 열과 완료 안내의 명령 열이 함께 넓어진다. 폭은 매니페스트에서 계산하므로 코드를 고칠 필요는 없다. 다만 80열을 넘는 줄이 생기면 일관성 테스트가 실패하므로, 그때는 `hint`나 `dev.prerequisite`의 문구를 줄인다.
-- 앱 id를 나열하는 문장(알 수 없는 앱 오류, `--help`의 앱 목록)은 앱이 늘수록 길어진다. 80열을 넘으면 문구를 줄이거나 줄을 나누는 방식을 정한다.
-- 추가한 뒤 `--apps mobile`을 포함한 조합으로 CLI를 로컬에서 실행해 폴더와 완료 안내를 확인한다.
+- 알 수 없는 앱 오류는 두 줄로 나온다. 앱 id를 나열하는 줄(그 둘째 줄, `--help`의 앱 목록)은 앱이 늘수록 길어지므로, 80열을 넘으면 문구를 줄이거나 줄을 더 나누는 방식을 정한다.
+- 추가한 뒤 `--apps tablet`을 포함한 조합으로 CLI를 로컬에서 실행해 폴더와 완료 안내를 확인한다.
 
 ## 릴리스 전 확인
 

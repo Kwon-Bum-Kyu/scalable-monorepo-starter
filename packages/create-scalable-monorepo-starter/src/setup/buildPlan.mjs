@@ -173,6 +173,13 @@ export function buildPlan(input) {
     selected.has(app.id),
   );
   const usedPackages = new Set(selectedApps.flatMap((app) => app.packages));
+  const keptPackages = input.manifest.packages.filter(
+    (itemPackage) => itemPackage.always || usedPackages.has(itemPackage.id),
+  );
+  // 남는 앱이나 패키지도 소유한 경로는 지우지 않는다.
+  const keptPaths = new Set(
+    [...selectedApps, ...keptPackages].flatMap((item) => item.paths),
+  );
   /** @type {string[]} */
   const removals = [];
   /** @type {string[]} */
@@ -180,13 +187,16 @@ export function buildPlan(input) {
 
   for (const app of input.manifest.apps) {
     if (!selected.has(app.id)) {
-      removals.push(app.dir, ...app.paths);
+      removals.push(app.dir, ...app.paths.filter((item) => !keptPaths.has(item)));
       removedRootScripts.push(...app.rootScripts);
     }
   }
   for (const itemPackage of input.manifest.packages) {
-    if (!itemPackage.always && !usedPackages.has(itemPackage.id)) {
-      removals.push(itemPackage.dir, ...itemPackage.paths);
+    if (!keptPackages.includes(itemPackage)) {
+      removals.push(
+        itemPackage.dir,
+        ...itemPackage.paths.filter((item) => !keptPaths.has(item)),
+      );
     }
   }
   for (const conditional of input.manifest.conditionalPaths) {

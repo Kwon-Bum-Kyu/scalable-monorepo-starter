@@ -24,8 +24,6 @@ const MAX_COLUMNS = 80;
 // 선택 화면의 줄 앞 기호("│  ◻ ")가 차지하는 열 수. 설명(hint)은 64열 이하여야 한다.
 const SELECT_PREFIX = "│  ◻ ";
 // 길이를 알 수 없는 값(오류 원인, 경로)은 NFR-09가 따로 한 줄에 두도록 하므로 검사하지 않는다.
-// 알 수 없는 앱 오류의 앱이 늘 때 생기는 84열 문제(mobile 추가 시, PRD 4.9절)는 이 기획의 범위가
-// 아니라 mobile 추가 기획이 정한다. 그래서 이 검사는 그 문장을 화면 목록에 싣지 않는다.
 
 function tooWide(lines: string[]): string[] {
   return lines.filter((line) => displayWidth(line) > MAX_COLUMNS);
@@ -99,6 +97,10 @@ function otherScreens(manifest: Manifest): Record<string, string[]> {
     "터미널이 아닌 환경의 오류": preflightLines({ yes: false }, false),
     "스코프 이름 오류": preflightLines({ name: "@org/app", yes: true }, true),
     "형식이 틀린 이름 오류": preflightLines({ name: "!!!", yes: true }, true),
+    "알 수 없는 앱 오류": preflightLines(
+      { name: "my-app", apps: ["tablet"], yes: true },
+      true,
+    ),
     "옵션 오류": parseFailures,
     "내려받기 실패": [
       ...fetchFailureLines(new FetchTemplateError("tag-missing", "v1.2.0", "")),

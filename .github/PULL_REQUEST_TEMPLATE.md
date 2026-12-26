@@ -48,6 +48,7 @@ npm run dev
 
 - [ ] FE (`apps/web`) <!-- APP:web -->
 - [ ] Desktop (`apps/desktop`) <!-- APP:desktop -->
+- [ ] Mobile (`apps/mobile`) <!-- APP:mobile -->
 - [ ] BE (`apps/api`) <!-- APP:api -->
 - [ ] 공유 패키지 (`packages/*`)
 - [ ] 인프라·CI

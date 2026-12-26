@@ -3,10 +3,11 @@ import path from "node:path";
 
 import { describe, expect, it } from "vitest";
 
+import { readManifest } from "../../../src/setup/manifest.mjs";
 import { stripMarkers } from "../../../src/setup/stripMarkers.mjs";
 
 const root = path.resolve(import.meta.dirname, "../../../../..");
-const appIds = ["api", "web", "desktop", "storybook"];
+const appIds = readManifest().apps.map((app) => app.id);
 
 function read(relativePath: string): string {
   return readFileSync(path.join(root, relativePath), "utf8");

@@ -40,8 +40,8 @@ describe("resolveSelection", () => {
   });
 
   it("앱 선택에 알 수 없는 id가 있을 때 확정에 실패한다", () => {
-    expect(() => resolveSelection(manifest, ["mobile"], false)).toThrow(
-      "알 수 없는 앱 id: mobile",
+    expect(() => resolveSelection(manifest, ["tablet"], false)).toThrow(
+      "알 수 없는 앱 id: tablet",
     );
   });
 

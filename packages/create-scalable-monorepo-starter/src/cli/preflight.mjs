@@ -79,7 +79,8 @@ export function preflight({ args, apps, isTTY, nodeVersion, userAgent, cwd }) {
   const unknown = (args.apps ?? []).filter((id) => !known.includes(id));
   if (unknown.length > 0) {
     return fail([
-      `알 수 없는 앱입니다: ${unknown.join(", ")}. 선택할 수 있는 앱: ${known.join(", ")}`,
+      `알 수 없는 앱입니다: ${unknown.join(", ")}`,
+      `선택할 수 있는 앱: ${known.join(", ")}`,
     ]);
   }
   return (args.name === undefined ? null : checkName(args.name, cwd)) ?? { ok: true };

@@ -75,29 +75,29 @@ describe("renderReadme", () => {
   it("README가 매니페스트에 앱만 추가됐을 때 새 앱의 기동 줄을 만든다", () => {
     const manifest = structuredClone(readManifest());
     manifest.apps.push({
-      id: "mobile",
-      label: "mobile",
-      hint: "Mobile",
-      dir: "apps/mobile",
+      id: "tablet",
+      label: "tablet",
+      hint: "Tablet",
+      dir: "apps/tablet",
       default: false,
       requires: [],
       packages: [],
-      rootScripts: ["dev:mobile"],
+      rootScripts: ["dev:tablet"],
       paths: [],
       dev: {
-        script: "dev:mobile",
+        script: "dev:tablet",
         url: null,
         note: "시뮬레이터로 열립니다",
         prerequisite: null,
       },
     });
 
-    const result = renderReadme(template, manifest, ["mobile"], {
+    const result = renderReadme(template, manifest, ["tablet"], {
       displayName: "My App",
       npmName: "my-app",
     });
 
-    expect(result).toContain("npm run dev:mobile");
+    expect(result).toContain("npm run dev:tablet");
     expect(result).toContain("시뮬레이터로 열립니다");
   });
 

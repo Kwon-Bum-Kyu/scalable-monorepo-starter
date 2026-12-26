@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { displayWidth } from "../../../src/cli/displayWidth.mjs";
 import { parseFailureLines, preflight } from "../../../src/cli/preflight.mjs";
 
-const APPS = [{ id: "api" }, { id: "web" }, { id: "desktop" }, { id: "storybook" }];
+const APPS = [{ id: "api" }, { id: "web" }, { id: "desktop" }, { id: "storybook" }, { id: "mobile" }];
 
 let base: string;
 
@@ -93,9 +93,12 @@ describe("preflight", () => {
   });
 
   it("알 수 없는 앱 id를 줄 때 선택할 수 있는 앱 목록을 담은 오류와 종료 코드 1을 돌려준다", () => {
-    expect(failure(run({}, { apps: ["api", "mobile"] }))).toEqual({
+    expect(failure(run({}, { apps: ["api", "tablet"] }))).toEqual({
       ok: false,
-      lines: ["알 수 없는 앱입니다: mobile. 선택할 수 있는 앱: api, web, desktop, storybook"],
+      lines: [
+        "알 수 없는 앱입니다: tablet",
+        "선택할 수 있는 앱: api, web, desktop, storybook, mobile",
+      ],
       exitCode: 1,
     });
   });
@@ -160,7 +163,7 @@ describe("preflight", () => {
     const results = [
       run({ nodeVersion: "v20.11.0" }),
       run({ isTTY: false }, { name: undefined }),
-      run({}, { apps: ["mobile"] }),
+      run({}, { apps: ["tablet"] }),
       run({}, { name: "" }),
       run({}, { name: "@org/app" }),
       run({ userAgent: "npm/8.19.4" }),
