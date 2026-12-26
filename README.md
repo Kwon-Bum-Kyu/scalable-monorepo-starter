@@ -32,6 +32,7 @@
 | 언어 | TypeScript | ^6.0 |
 | Frontend | React + Vite + Tailwind CSS | 19 / 8 / 4 |
 | Backend | Express + Prisma | 5 / 7 |
+| Mobile | Expo + React Native | 58 / 0.88 |
 | DB | PostgreSQL (로컬: Docker / 배포: Neon) | 18 |
 | 테스트 | Vitest + Testing Library + Playwright | ^4.1 / ^16 / ^1.59 |
 | 컴포넌트 문서 | Storybook | 10 |
@@ -87,7 +88,7 @@ CLI의 버전이 곧 내려받는 템플릿의 버전이다.
 | `--dry-run`                            | 변경 계획만 출력          | 꺼짐                      |
 | `--help`, `--version`                  | 도움말, 버전              | 없음                      |
 
-- 선택할 수 있는 앱 id는 `api`, `web`, `desktop`, `storybook`이다. `storybook`을 고르면 `web`이 함께 설치된다.
+- 선택할 수 있는 앱 id는 `api`, `web`, `desktop`, `storybook`, `mobile`이다. `storybook`을 고르면 `web`이 함께 설치된다.
 - 터미널이 아닌 환경(CI 등)에서는 프로젝트 이름이 필요하고, `--apps` 또는 `--yes` 중 하나도 있어야 한다.
 
 ### 2. 환경 변수
@@ -106,6 +107,7 @@ npm run dev:web
 npm run dev:api
 npm run dev:desktop
 npm run dev:storybook
+npm run dev:mobile
 ```
 
 모든 앱을 함께 기동하려면 다음 명령을 사용한다:
@@ -114,7 +116,7 @@ npm run dev:storybook
 npm run dev
 ```
 
-api를 기동하면 Docker Postgres 컨테이너 기동, `pg_isready` 폴링, Prisma 마이그레이션 적용, Prisma Client 생성을 먼저 실행한다. desktop을 기동하면 Electron 앱을 먼저 빌드한다.
+api를 기동하면 Docker Postgres 컨테이너 기동, `pg_isready` 폴링, Prisma 마이그레이션 적용, Prisma Client 생성을 먼저 실행한다. desktop을 기동하면 Electron 앱을 먼저 빌드한다. mobile을 기동하면 Metro가 8081 포트에서 실행되고, 화면은 브라우저가 아니라 시뮬레이터, 에뮬레이터, 실제 기기에서 연다. `npm run dev`로 함께 띄우면 Metro 단축키를 쓸 수 없으므로 mobile은 `npm run dev:mobile`로 따로 띄운다. 기기별 API 주소와 배포 절차는 [apps/mobile/README.md](./apps/mobile/README.md)에 있다.
 
 > Docker가 없거나 외부 DB(Neon 등)를 사용하려면 `SKIP_DEV_BOOTSTRAP=1 npm run dev:api`로 api 준비를 건너뛴다.
 
@@ -161,7 +163,7 @@ npm install
 | 옵션 | 설명 |
 | ---- | ---- |
 | `--name <이름>` | 새 프로젝트 이름 (필수). `package.json`의 `name` 등에 npm 이름 규칙으로 변환해 쓴다 |
-| `--apps <id,...>` | 남길 앱 id를 콤마로 구분한다 (필수). 고를 수 있는 id는 `api`, `web`, `desktop`, `storybook`이다. `storybook`을 고르면 `web`이 함께 남는다 |
+| `--apps <id,...>` | 남길 앱 id를 콤마로 구분한다 (필수). 고를 수 있는 id는 `api`, `web`, `desktop`, `storybook`, `mobile`이다. `storybook`을 고르면 `web`이 함께 남는다 |
 | `--display-name <이름>` | 화면에 보일 이름. 생략하면 `--name`에서 만든다 |
 | `--remove-examples` | Examples 레퍼런스 코드를 지운다. `api`를 남기지 않으면 자동으로 지운다 |
 | `--dry-run` | 아무것도 바꾸지 않고 계획만 출력한다 |
@@ -181,7 +183,8 @@ scalable-monorepo-starter/
 │   ├── web/                    # React 19 + Vite 8 (port 3000)
 │   ├── api/                    # Express + Prisma + PostgreSQL (port 4000)
 │   ├── storybook/              # Storybook 10 (port 6006)
-│   └── desktop/                # Electron 데스크톱 앱 (electron-vite, renderer port 3100)
+│   ├── desktop/                # Electron 데스크톱 앱 (electron-vite, renderer port 3100)
+│   └── mobile/                 # Expo 58 + React Native 앱 (Metro port 8081)
 ├── packages/
 │   ├── shared-types/           # FE/BE 공유 TypeScript 타입 (런타임 코드 금지)
 │   ├── ui/                     # 공유 UI 컴포넌트 (shadcn/ui)
@@ -197,11 +200,12 @@ scalable-monorepo-starter/
 
 | 명령 | 설명 |
 | ---- | ---- |
-| `npm run dev` | 전체 워크스페이스 동시 구동 (web + api + storybook + desktop) |
+| `npm run dev` | 전체 워크스페이스 동시 구동 (web + api + storybook + desktop + mobile) |
 | `npm run dev:api` | API + Prisma Studio 기동 (DB 준비 포함) |
 | `npm run dev:web` | Web 단독 기동 |
 | `npm run dev:desktop` | Desktop 단독 기동 (빌드 포함) |
 | `npm run dev:storybook` | Storybook 단독 기동 |
+| `npm run dev:mobile` | Mobile 단독 기동 (Metro) |
 | `npm run build` | 전체 빌드 (의존 순서 자동) |
 | `npm run typecheck` | 전체 타입 검사 |
 | `npm run lint` | 전체 ESLint (워크스페이스별) |
@@ -270,6 +274,7 @@ npx impeccable install --global --no-hooks
 | `RATE_LIMIT_WINDOW_MS` / `RATE_LIMIT_MAX` | 60000 / 100 | API rate-limit |
 | `ENABLE_EXAMPLES` | dev: true / prod: false | 레퍼런스 CRUD 활성화. 개발 중에 끄면 web의 Examples 화면은 그대로 열리고 목록 조회만 실패한다(목록 자리에 오류 안내 표시) |
 | `VITE_API_BASE_URL` | http://localhost:4000 | FE → API |
+| `EXPO_PUBLIC_API_URL` | http://localhost:4000 | mobile → API. 루트 `.env`가 아니라 `apps/mobile/.env`에 둔다 |
 
 > 배포 환경(Vercel 등)에서는 `.env` 파일을 사용하지 않는다. 플랫폼의 Environment Variables UI에서 직접 설정한다.
 
@@ -280,6 +285,7 @@ npx impeccable install --global --no-hooks
 | `apps/web` | `tests/unit/**/*.test.{ts,tsx}` | `tests/e2e/**/*.spec.ts` (Playwright) |
 | `apps/api` | `test/unit/**/*.test.ts` | `test/integration/**/*.test.ts` (Supertest) |
 | `apps/desktop` | `tests/unit/**/*.test.{ts,tsx}` | — |
+| `apps/mobile` | `tests/unit/**/*.test.{ts,tsx}` | — |
 | `packages/ui` | `tests/**/*.test.{ts,tsx}` | — |
 
 커버리지 임계치는 워크스페이스별 80% (statements/branches/functions/lines).

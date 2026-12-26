@@ -26,6 +26,7 @@
 | `apps/api` | Express + Prisma + PostgreSQL backend | 4000 | <!-- APP:api -->
 | `apps/storybook` | Storybook 10 component docs | 6006 | <!-- APP:storybook -->
 | `apps/desktop` | Electron 데스크톱 앱 (electron-vite, renderer는 apps/web과 동일 환경) | 3100 | <!-- APP:desktop -->
+| `apps/mobile` | Expo 58 + React Native 앱 (Metro) | 8081 | <!-- APP:mobile -->
 | `packages/shared-types` | FE/BE 공유 TypeScript 타입 (런타임 코드 금지) | — |
 | `packages/ui` | 공유 UI 컴포넌트 라이브러리 (shadcn/ui) | — |
 | `packages/eslint-config` | 공유 ESLint 설정 | — |
@@ -42,6 +43,7 @@
 | 언어 | TypeScript | ^6.0 |
 | Frontend | React + Vite + Tailwind CSS | 19 / 8 / 4 |
 | Backend | Express + Prisma | 5 / 7 |
+| Mobile | Expo + React Native | 58 / 0.88 | <!-- APP:mobile -->
 | DB | PostgreSQL (로컬: Docker / 배포: Neon) | 18 |
 | 테스트 | Vitest + Testing Library + Playwright | ^4.1 / ^16 / ^1.59 |
 | 컴포넌트 문서 | Storybook | 10 |
@@ -60,6 +62,7 @@ npm run dev:api      # DB 준비 후 api(4000) + Prisma Studio(5555) 구동
 npm run dev:web      # web(3000) 단독 구동
 npm run dev:desktop  # 빌드 후 desktop(3100, Electron 창) 단독 구동
 npm run dev:storybook # storybook(6006) 단독 구동
+npm run dev:mobile   # Metro(8081) 단독 구동 # APP:mobile
 npm run dev          # 위 앱 모두 동시 구동
 npm run build        # 전체 빌드 (의존 순서 자동)
 npm run typecheck    # 전체 타입 검사
@@ -87,6 +90,7 @@ npx shadcn add <component>   # 추가 후 src/index.ts에 수동 re-export
   - [apps/api/src/services/CLAUDE.md](./apps/api/src/services/CLAUDE.md) — 비즈니스 로직 규칙 <!-- APP:api -->
   - [apps/api/src/repositories/CLAUDE.md](./apps/api/src/repositories/CLAUDE.md) — SQL 격리 규칙 <!-- APP:api -->
 - [apps/desktop/CLAUDE.md](./apps/desktop/CLAUDE.md) — Electron main/preload/renderer 구조, apps/web과의 차이, 테스트 경로 <!-- APP:desktop -->
+- [apps/mobile/CLAUDE.md](./apps/mobile/CLAUDE.md): Expo 앱 구조, 토큰과 환경 변수 규칙, 테스트 경로 <!-- APP:mobile -->
 - [packages/ui/CLAUDE.md](./packages/ui/CLAUDE.md) — 컴포넌트 추가·배럴 export·Tailwind
 - [packages/shared-types/CLAUDE.md](./packages/shared-types/CLAUDE.md) — 런타임 코드 금지
 
@@ -97,6 +101,7 @@ npx shadcn add <component>   # 추가 후 src/index.ts에 수동 re-export
 DATABASE_URL=   # 필수. 로컬: Docker, 배포: Neon
 PORT=4000       # 선택
 NODE_ENV=development
+# mobile은 루트가 아니라 apps/mobile/.env의 EXPO_PUBLIC_API_URL을 쓴다 # APP:mobile
 ```
 
 로컬: `cp .env.example .env` / 배포: 플랫폼(Vercel 등)의 환경변수에서 직접 설정.
@@ -108,6 +113,7 @@ NODE_ENV=development
 | `apps/web` | `tests/unit/**/*.test.{ts,tsx}` | `tests/e2e/**/*.spec.ts` |
 | `apps/api` | `test/unit/**/*.test.ts` | `test/integration/**/*.test.ts` |
 | `apps/desktop` | `tests/unit/**/*.test.{ts,tsx}` | — |
+| `apps/mobile` | `tests/unit/**/*.test.{ts,tsx}` | — | <!-- APP:mobile -->
 | `packages/ui` | `tests/**/*.test.{ts,tsx}` | — |
 
 루트에서 `npm run test` 로 전체 실행. 워크스페이스 단위 실행은 `turbo run test --filter=<name>`.
