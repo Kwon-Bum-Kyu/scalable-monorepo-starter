@@ -6,13 +6,12 @@ export default defineConfig({
   resolve: {
     alias: { "react-native": "react-native-web" },
     mainFields: ["module", "main"],
-    extensions: [".web.js", ".ts", ".tsx", ".js", ".mjs", ".json"],
+    extensions: [".web.js", ".ts", ".tsx", ".js"],
   },
   test: {
     ...reactConfig,
     name: "mobile",
     include: ["tests/unit/**/*.test.{ts,tsx}"],
-    server: { deps: { inline: ["react-native-safe-area-context"] } },
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
