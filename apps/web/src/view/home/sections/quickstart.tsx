@@ -26,8 +26,8 @@ function StepBody({ step }: { step: QuickstartStep }): React.JSX.Element {
   if (step.number === "01") {
     const { create, version } = step;
     return (
-      <div className="grid items-start gap-6 desktop:grid-cols-2 desktop:gap-8">
-        <div className="grid gap-2">
+      <div className="grid grid-cols-1 items-start gap-6 desktop:grid-cols-2 desktop:gap-8">
+        <div className="grid grid-cols-1 gap-2">
           <CodeBlock segments={create.code} />
           {create.help.map((text) => (
             <p key={text} className={HELP}>
@@ -35,7 +35,7 @@ function StepBody({ step }: { step: QuickstartStep }): React.JSX.Element {
             </p>
           ))}
         </div>
-        <div className="grid gap-2 desktop:border-l desktop:border-border desktop:pl-6">
+        <div className="grid grid-cols-1 gap-2 desktop:border-l desktop:border-border desktop:pl-6">
           <p className="text-sm font-semibold">{version.subtitle}</p>
           <CodeBlock segments={version.code} />
           {version.help.map((text) => (
@@ -43,7 +43,8 @@ function StepBody({ step }: { step: QuickstartStep }): React.JSX.Element {
               <InlineCode text={text} />
             </p>
           ))}
-          <p className={HELP}>
+          {/* 명령이 375px 카드보다 길어 이 문단만 줄바꿈을 허용한다 */}
+          <p className={`${HELP} max-tablet:[&_code]:whitespace-normal`}>
             <InlineCode text={version.findHelp.before} />
             <a className={LINK} href={version.releasesUrl}>
               {version.findHelp.linkLabel}

@@ -114,6 +114,15 @@ describe("RootLayout", () => {
     );
   });
 
+  it("[푸터 워크스페이스]가 렌더될 때 apps/mobile 폴더로 가는 링크를 표시한다", () => {
+    renderWithRouter();
+
+    expect(screen.getByRole("link", { name: "apps/mobile" })).toHaveAttribute(
+      "href",
+      expect.stringContaining("/tree/main/apps/mobile"),
+    );
+  });
+
   it("[푸터 이메일]이 렌더될 때 정확한 메일 링크를 노출한다", () => {
     renderWithRouter();
 

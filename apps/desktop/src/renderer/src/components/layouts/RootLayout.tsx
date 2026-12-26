@@ -23,7 +23,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   },
   {
     title: "워크스페이스",
-    links: ["web", "api", "storybook", "desktop"].map((name) => ({
+    links: ["web", "api", "storybook", "desktop", "mobile"].map((name) => ({
       label: `apps/${name}`,
       href: `${REPO_URL}/tree/main/apps/${name}`,
       external: true,

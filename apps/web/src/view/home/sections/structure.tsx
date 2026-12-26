@@ -32,18 +32,18 @@ export function StructureSection(): React.JSX.Element {
             ))}
           </ul>
         </div>
-        <div className="grid grid-cols-2 gap-2 desktop:grid-cols-5 desktop:items-start desktop:gap-x-4 desktop:gap-y-0">
+        <div className="grid grid-cols-2 gap-2 desktop:grid-cols-6 desktop:items-start desktop:gap-x-4 desktop:gap-y-0">
           {ROOT_PILLARS.map((pillar) => (
             <div
               key={pillar.name}
-              className="flex min-h-32 flex-col items-start gap-3 bg-foreground p-4 text-background desktop:min-h-48 desktop:p-5"
+              className="flex min-h-32 flex-col items-start gap-3 bg-foreground p-4 text-background desktop:min-h-48"
             >
               <p className="font-mono text-base font-semibold">{pillar.name}</p>
               <Badge className="font-mono font-medium">{pillar.port}</Badge>
               <p className="text-sm text-gray-100">{pillar.description}</p>
             </div>
           ))}
-          <div className="col-span-2 mt-2 flex flex-col items-start gap-3 bg-primary p-4 text-primary-foreground desktop:col-span-1 desktop:mt-4 desktop:min-h-44 desktop:p-5">
+          <div className="mt-2 flex flex-col items-start gap-3 bg-primary p-4 text-primary-foreground desktop:mt-4 desktop:min-h-44">
             <p className="font-sans text-base font-semibold">{NEXT_PILLAR.name}</p>
             <p className="text-sm text-blue-50">{NEXT_PILLAR.description}</p>
             <Badge className="font-mono font-medium">{NEXT_PILLAR.badge}</Badge>

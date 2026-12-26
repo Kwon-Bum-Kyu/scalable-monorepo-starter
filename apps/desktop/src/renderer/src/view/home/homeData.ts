@@ -70,6 +70,7 @@ export const ROOT_PILLARS = [
   { name: "apps/api", port: ":4000", description: "Express · Prisma API" },
   { name: "apps/storybook", port: ":6006", description: "컴포넌트 카탈로그" },
   { name: "apps/desktop", port: ":3100", description: "Electron 데스크톱 앱" },
+  { name: "apps/mobile", port: ":8081", description: "Expo 모바일 앱" },
 ] as const;
 
 export const NEXT_PILLAR = {
@@ -101,7 +102,7 @@ export const QUICKSTART_STEPS: ReadonlyArray<QuickstartStep> = [
     create: {
       code: [{ text: "npm create scalable-monorepo-starter@latest" }],
       help: [
-        "프로젝트 이름과 설치할 앱(api, web, desktop, storybook)을 고르면 템플릿 내려받기, 의존성 설치, `.env` 생성, git 저장소 만들기까지 한 번에 끝납니다.",
+        "프로젝트 이름과 설치할 앱(api, web, desktop, storybook, mobile)을 고르면 템플릿 내려받기, 의존성 설치, `.env` 생성, git 저장소 만들기까지 한 번에 끝납니다.",
         "Node.js 22.13 이상이 필요합니다.",
       ],
     },
@@ -142,6 +143,7 @@ export const QUICKSTART_STEPS: ReadonlyArray<QuickstartStep> = [
         precondition: "없음. 기동 전에 자동으로 빌드합니다.",
       },
       { command: "npm run dev:storybook", apps: "storybook", precondition: "없음" },
+      { command: "npm run dev:mobile", apps: "mobile(Metro)", precondition: "시뮬레이터, 에뮬레이터 또는 Expo Go" },
       { command: "npm run dev", apps: "설치한 앱 모두", precondition: "api가 있으면 Docker" },
     ],
     note: "설치하지 않은 앱의 명령은 프로젝트에 없습니다. 외부 DB(Neon 등)를 쓸 때는 `.env`의 `DATABASE_URL`을 바꾸고 `SKIP_DEV_BOOTSTRAP=1`을 설정합니다.",
@@ -155,7 +157,7 @@ export const QUICKSTART_STEPS: ReadonlyArray<QuickstartStep> = [
       { name: "Storybook", url: "http://localhost:6006" },
       { name: "Prisma Studio", url: "http://localhost:5555" },
     ],
-    help: "설치하고 띄운 앱의 주소만 열립니다. desktop은 브라우저 주소가 아니라 Electron 창으로 열립니다.",
+    help: "설치하고 띄운 앱의 주소만 열립니다. desktop은 Electron 창으로, mobile은 시뮬레이터, 에뮬레이터, Expo Go로 열립니다.",
   },
 ] as const satisfies ReadonlyArray<QuickstartStep>;
 
