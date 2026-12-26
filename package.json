@@ -17,6 +17,7 @@
     "dev:web": "turbo run dev --filter=web",
     "dev:desktop": "turbo run dev --filter=desktop",
     "dev:storybook": "turbo run dev --filter=storybook",
+    "dev:mobile": "npm run dev --workspace=mobile",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",

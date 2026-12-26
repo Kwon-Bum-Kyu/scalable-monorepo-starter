@@ -204,11 +204,11 @@ export function applyPlan(input) {
     }
   }
   for (const relativePath of input.manifest.rename.displayNameFiles) {
-    replace(
-      relativePath,
-      input.manifest.rename.displayFrom,
-      input.displayName,
-    );
+    // JSON 문자열 안에 들어가므로 따옴표와 역슬래시를 이스케이프한다.
+    const displayName = relativePath.endsWith(".json")
+      ? JSON.stringify(input.displayName).slice(1, -1)
+      : input.displayName;
+    replace(relativePath, input.manifest.rename.displayFrom, displayName);
   }
   for (const replacement of input.manifest.rename.replacements) {
     replace(

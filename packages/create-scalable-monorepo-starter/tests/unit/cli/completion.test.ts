@@ -34,6 +34,12 @@ describe("buildCompletionLines", () => {
     ]);
   });
 
+  it("mobile만 선택했을 때 dev:mobile 명령과 여는 방법이 나온다", () => {
+    expect(lines({ selectedIds: ["mobile"] })).toContain(
+      "  npm run dev:mobile      QR 코드로 엽니다. 안내: apps/mobile/README.md",
+    );
+  });
+
   it("앱을 둘 이상 선택했을 때 npm run dev 줄이 기동 줄 마지막에 나온다", () => {
     const out = lines({});
     expect(out.indexOf("  npm run dev             선택한 앱을 모두 띄웁니다")).toBe(5);

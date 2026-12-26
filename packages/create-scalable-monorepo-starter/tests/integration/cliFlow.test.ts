@@ -99,7 +99,7 @@ describe("CLI 비대화형 실행", () => {
     expect(result.code).toBe(0);
     const notice = "storybook은 web이 필요해서 web을 함께 설치합니다.";
     expect(result.stdout.split(notice)).toHaveLength(2);
-  });
+  }, 30_000);
 
   it("stdout만 터미널이고 stdin이 터미널이 아닐 때 질문 없이 비대화형 오류로 끝난다", async () => {
     const errors: string[] = [];

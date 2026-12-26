@@ -37,7 +37,7 @@
     "test": {
       "dependsOn": ["^build", "@repo/vitest-config#build"],
       "outputs": ["coverage/**"],
-      "inputs": ["src/**", "test/**", "tests/**", "**/*.test.ts", "**/*.test.tsx", "vitest.config.ts"],
+      "inputs": ["src/**", "test/**", "tests/**", "**/*.test.ts", "**/*.test.tsx", "vitest.config.*"],
       "passThroughEnv": ["PLAYWRIGHT_*", "CI"]
     },
     "test:watch": {

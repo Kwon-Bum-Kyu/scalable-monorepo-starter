@@ -60,7 +60,7 @@ function validManifest(): ReturnType<typeof readManifest> {
 }
 
 describe("manifest", () => {
-  it("매니페스트가 실제 파일을 읽을 때 앱 4개를 정해진 순서로 반환한다", () => {
+  it("매니페스트가 실제 파일을 읽을 때 앱 5개를 정해진 순서로 반환한다", () => {
     const manifest = readManifest();
 
     expect(manifest.apps.map((app) => app.id)).toEqual([
@@ -68,6 +68,7 @@ describe("manifest", () => {
       "web",
       "desktop",
       "storybook",
+      "mobile",
     ]);
   });
 

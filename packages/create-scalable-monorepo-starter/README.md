@@ -80,7 +80,7 @@ npx create-scalable-monorepo-starter@latest my-app --apps api,web --yes
   --dry-run              변경 계획만 출력            꺼짐
   --help, --version      도움말, 버전
 
-선택할 수 있는 앱: api, web, desktop, storybook
+선택할 수 있는 앱: api, web, desktop, storybook, mobile
 ```
 
 | 앱 id       | 설명                                        |
@@ -89,6 +89,7 @@ npx create-scalable-monorepo-starter@latest my-app --apps api,web --yes
 | `web`       | React 19 + Vite                             |
 | `desktop`   | Electron (web 화면의 사본을 사용)           |
 | `storybook` | Storybook 10 (web 필요)                     |
+| `mobile`    | Expo SDK 58 (iOS, Android)                  |
 
 - 앱 id는 콤마로 구분한다. 예: `--apps api,web,desktop`
 - `--yes`는 앱과 examples 질문에만 기본값을 적용한다. 이름에는 기본값이 없으므로, 터미널에서 이름 없이 `--yes`를 쓰면 이름 질문만 나온다.

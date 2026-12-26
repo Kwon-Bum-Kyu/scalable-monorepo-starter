@@ -84,6 +84,28 @@
         "note": null,
         "prerequisite": null
       }
+    },
+    {
+      "id": "mobile",
+      "label": "mobile",
+      "hint": "Expo SDK 58 (iOS, Android)",
+      "dir": "apps/mobile",
+      "default": false,
+      "requires": [],
+      "packages": [
+        "shared-types",
+        "eslint-config",
+        "typescript-config",
+        "vitest-config"
+      ],
+      "rootScripts": ["dev:mobile"],
+      "paths": ["DESIGN.md"],
+      "dev": {
+        "script": "dev:mobile",
+        "url": null,
+        "note": "QR 코드로 엽니다. 안내: apps/mobile/README.md",
+        "prerequisite": null
+      }
     }
   ],
   "packages": [
@@ -162,11 +184,13 @@
       ".claude/rules",
       ".claude/skills",
       ".claude/agents",
-      "apps/desktop/electron-builder.yml"
+      "apps/desktop/electron-builder.yml",
+      "apps/mobile/app.json"
     ],
     "displayNameFiles": [
       "apps/web/index.html",
-      "apps/desktop/src/renderer/index.html"
+      "apps/desktop/src/renderer/index.html",
+      "apps/mobile/app.json"
     ],
     "replacements": [
       {

@@ -203,7 +203,7 @@ describe("starter 자기 일관성", () => {
 
   it("저장소에 매니페스트에 없는 앱 폴더가 있을 때 검사에 실패한다", () => {
     const { root, manifest } = makeMinimalRepository();
-    mkdirSync(path.join(root, "apps/mobile"));
+    mkdirSync(path.join(root, "apps/unlisted"));
 
     expect(() => assertApps(root, manifest)).toThrow();
   });
@@ -279,6 +279,17 @@ describe("starter 자기 일관성", () => {
     write(root, "package-lock.json", JSON.stringify(lock));
 
     expect(() => assertVersions(root)).toThrow();
+  });
+
+  it("루트의 dev:mobile이 turbo를 거치지 않고 워크스페이스를 직접 실행한다", () => {
+    const packageJson = readJson<{ scripts: Record<string, string> }>(
+      REPO_ROOT,
+      "package.json",
+    );
+
+    expect(packageJson.scripts["dev:mobile"]).toBe(
+      "npm run dev --workspace=mobile",
+    );
   });
 
   it("저장소가 앱 개발 정보를 선언할 때 url과 note 중 하나만 값이다", () => {
