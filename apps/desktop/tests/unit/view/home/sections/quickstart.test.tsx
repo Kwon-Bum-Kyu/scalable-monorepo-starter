@@ -54,6 +54,15 @@ describe("QuickstartSection", () => {
     );
   });
 
+  it("01 카드가 좁은 화면에서 열을 화면 폭에 맞추고 긴 명령을 줄바꿈한다", () => {
+    render(<QuickstartSection />);
+    const command = screen.getByText("npm view create-scalable-monorepo-starter versions");
+    const help = command.parentElement;
+    expect(help).toHaveClass("max-tablet:[&_code]:whitespace-normal");
+    expect(help?.parentElement).toHaveClass("grid-cols-1");
+    expect(help?.parentElement?.parentElement).toHaveClass("grid-cols-1");
+  });
+
   it("시작하기에 npx degit과 npm run setup이 나오지 않는다", () => {
     const { container } = render(<QuickstartSection />);
     expect(container.textContent).not.toContain("npx degit");
@@ -61,7 +70,7 @@ describe("QuickstartSection", () => {
     expect(container.textContent).not.toContain("--filter");
   });
 
-  it("02의 표가 앱별 명령 네 개 뒤에 npm run dev가 마지막 줄로 온다", () => {
+  it("02의 표가 앱별 명령 다섯 개 뒤에 npm run dev가 마지막 줄로 온다", () => {
     render(<QuickstartSection />);
     const table = screen.getAllByRole("table")[0];
     expect(
@@ -75,6 +84,7 @@ describe("QuickstartSection", () => {
       "npm run dev:web",
       "npm run dev:desktop",
       "npm run dev:storybook",
+      "npm run dev:mobile",
       "npm run dev",
     ]);
     expect(within(rows[0]).getByText("Docker 실행 중")).toBeInTheDocument();
@@ -87,6 +97,13 @@ describe("QuickstartSection", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("SKIP_DEV_BOOTSTRAP=1").tagName).toBe("CODE");
     expect(screen.getByText("DATABASE_URL").tagName).toBe("CODE");
+  });
+
+  it("03의 안내가 mobile은 시뮬레이터, 에뮬레이터, Expo Go로 열린다고 알린다", () => {
+    render(<QuickstartSection />);
+    expect(
+      screen.getByText(/mobile은 시뮬레이터, 에뮬레이터, Expo Go로 열립니다\./),
+    ).toBeInTheDocument();
   });
 
   it("03의 표가 머리 두 칸과 서비스 주소 네 행을 보여 준다", () => {

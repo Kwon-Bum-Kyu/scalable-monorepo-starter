@@ -29,6 +29,12 @@ describe("homeData", () => {
     );
   });
 
+  it("1단계 안내가 설치할 앱을 알릴 때 다섯 앱을 모두 나열한다", () => {
+    const step = QUICKSTART_STEPS[0];
+    if (step.number !== "01") throw new Error("1단계가 아니다");
+    expect(step.create.help[0]).toContain("api, web, desktop, storybook, mobile");
+  });
+
   it("2단계가 앱 띄우기일 때 명령 표가 앱별 명령 뒤에 전체 기동을 둔다", () => {
     const step = QUICKSTART_STEPS[1];
     if (step.number !== "02") throw new Error("2단계가 아니다");
@@ -38,6 +44,7 @@ describe("homeData", () => {
       "npm run dev:web",
       "npm run dev:desktop",
       "npm run dev:storybook",
+      "npm run dev:mobile",
       "npm run dev",
     ]);
   });
@@ -55,7 +62,7 @@ describe("homeData", () => {
   it("규칙·가드·기둥·대표 항목이 시안 개수와 같다", () => {
     expect(RULES).toHaveLength(9);
     expect(GUARDS).toHaveLength(3);
-    expect(ROOT_PILLARS).toHaveLength(4);
+    expect(ROOT_PILLARS).toHaveLength(5);
     expect(DS_ENTRY_TAGS).toHaveLength(5);
     expect(RULES[5].title).toBe("`@/` 별칭");
   });
