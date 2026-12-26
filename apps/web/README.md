@@ -16,7 +16,7 @@ Turborepo 모노레포의 프런트엔드 애플리케이션이다. Vite 8, Reac
 
 ## 개발 서버
 
-루트에서 실행하면 DB 부트스트랩과 함께 web·api·storybook·desktop이 뜬다.
+루트에서 실행하면 설치한 앱이 모두 뜬다. api가 있으면 DB도 함께 준비한다.
 
 ```bash
 npm run dev

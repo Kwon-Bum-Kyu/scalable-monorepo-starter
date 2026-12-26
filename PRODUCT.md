@@ -30,7 +30,7 @@ Turborepo 기반의 풀스택 모노레포 스타터 템플릿이다. React 19 +
 
 ## Capabilities and Constraints
 
-- 워크스페이스: `apps/web`, `apps/api`, `apps/storybook`, `apps/desktop`, `packages/ui`, `packages/shared-types`, `packages/eslint-config`, `packages/typescript-config`, `packages/vitest-config`.
+- 워크스페이스: 앱은 `apps/*`, 공유 패키지는 `packages/*`에 있다. 전체 목록은 CLAUDE.md의 "워크스페이스 구성"에 있다.
 - 런타임 조건: Node.js 22.13 이상, npm 10 이상.
 - 코드 제약: 이모지 금지, 프로덕션 코드에 `console.log` 금지, 입력 검증은 Zod(`packages/shared-types` 제외).
 - 용어: "워크스페이스"는 npm workspace 단위, "가드"는 규칙을 정적으로 검사하는 AI 스킬을 뜻한다.
