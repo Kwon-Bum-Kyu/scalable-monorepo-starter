@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Scalable Monorepo Starter",
+    "slug": "scalable-monorepo-starter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "ios": { "bundleIdentifier": "com.example.mobile" },
+    "android": { "package": "com.example.mobile" }
+  }
+}
