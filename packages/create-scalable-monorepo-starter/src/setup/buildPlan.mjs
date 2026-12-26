@@ -176,9 +176,8 @@ export function buildPlan(input) {
   const keptPackages = input.manifest.packages.filter(
     (itemPackage) => itemPackage.always || usedPackages.has(itemPackage.id),
   );
-  // 남는 앱이나 패키지도 소유한 경로는 지우지 않는다.
-  const keptPaths = new Set(
-    [...selectedApps, ...keptPackages].flatMap((item) => item.paths),
+  const keptPaths = [...selectedApps, ...keptPackages].flatMap(
+    (item) => item.paths,
   );
   /** @type {string[]} */
   const removals = [];
@@ -187,16 +186,13 @@ export function buildPlan(input) {
 
   for (const app of input.manifest.apps) {
     if (!selected.has(app.id)) {
-      removals.push(app.dir, ...app.paths.filter((item) => !keptPaths.has(item)));
+      removals.push(app.dir, ...app.paths);
       removedRootScripts.push(...app.rootScripts);
     }
   }
   for (const itemPackage of input.manifest.packages) {
-    if (!keptPackages.includes(itemPackage)) {
-      removals.push(
-        itemPackage.dir,
-        ...itemPackage.paths.filter((item) => !keptPaths.has(item)),
-      );
+    if (!itemPackage.always && !usedPackages.has(itemPackage.id)) {
+      removals.push(itemPackage.dir, ...itemPackage.paths);
     }
   }
   for (const conditional of input.manifest.conditionalPaths) {
@@ -211,7 +207,10 @@ export function buildPlan(input) {
     }
   }
   removals.push(...input.manifest.templateOnly);
-  const normalizedRemovals = unique(removals);
+  // 남는 앱이나 패키지도 소유한 경로는 지우지 않는다.
+  const normalizedRemovals = unique(removals).filter(
+    (item) => !keptPaths.includes(item),
+  );
 
   /** @type {string[]} */
   const environmentFiles = [];
