@@ -136,7 +136,7 @@ jobs:
       - name: Install actionlint
         run: |
           mkdir -p "${RUNNER_TEMP}/bin"
-          bash <(curl -fsSL "https://raw.githubusercontent.com/rhysd/actionlint/v${ACTIONLINT_VERSION}/scripts/download-actionlint.bash") "${ACTIONLINT_VERSION}" "${RUNNER_TEMP}/bin"
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" | tar -xz -C "${RUNNER_TEMP}/bin" actionlint
 
       - name: Extract tracked files like a release tarball
         run: |
